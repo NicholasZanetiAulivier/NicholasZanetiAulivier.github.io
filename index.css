@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'mileast';
+    src: url("fonts/Mileast.otf") format('opentype');
+}
+
+.mileast {
+    font-family: 'mileast';
+}
