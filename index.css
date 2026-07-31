@@ -7,6 +7,10 @@
     font-family: 'mileast';
 }
 
+.blockquote {
+    font-size: 2rem;
+}
+
 #introText>h2 {
     font-size: 2.5rem;
 }
@@ -15,8 +19,17 @@
     font-size: 1.5rem;
 }
 
+#intro>.card {
+    order: -1;
+    width: 25%;
+}
+
 .h1 {
     font-size: 2.5rem;
+}
+
+#skillList>img {
+    width: 7rem;
 }
 
 #experienceTitle {
@@ -55,3 +68,106 @@
     text-decoration: underline;
     text-align: center;
 }
+
+#education1>div>p {
+    font-size: 1.5rem;
+}
+
+#education2>div>p {
+    font-size: 1.5rem;
+    text-align: right;
+}
+
+#education>a>img {
+    width: 20rem;
+}
+
+#noai {
+    background-color: red;
+    color: white;
+}
+
+@media (max-width: 992px) {
+
+    .blockquote {
+        font-size: 1rem;
+        margin-right: 2rem;
+        margin-left: 2rem;
+    }
+
+    .blockquote-footer {
+        margin-right: 2rem;
+        margin-left: 2rem;
+    }
+
+    #intro {
+        flex-direction: column;
+    }
+
+    #intro>.card {
+        order: -1;
+        width: 80%;
+        display: flex;
+        align-self: center;
+    }
+
+    #intro>.card>img {
+        width: 100%;
+        align-self: center;
+    }
+
+    #introText {
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    #introText>h2 {
+        font-size: 2rem;
+    }
+
+    #introText>p {
+        font-size: 1.2rem;
+        text-align: justify;
+    }
+
+
+    #education1>a,
+    #education2>a {
+        order: -1;
+        margin: auto;
+        width: 100%;
+    }
+
+    #education1,
+    #education2 {
+        flex-direction: column;
+    }
+
+    #education1>div>p,
+    #education2>div>p {
+        text-align: justify;
+        font-size: 1.2rem;
+    }
+
+    #education1>div>.h1,
+    #education2>div>.h1 {
+        text-align: center;
+        font-size: 2rem;
+    }
+
+    #education>a>img {
+        width: 15rem;
+    }
+
+    #skillList>img {
+        width: 5rem;
+    }
+}
+
+@media (max-width: 768px) {}
+
+@media (max-width: 992px) {}
+
+@media (max-width: 1200px) {}
+
+@media (max-width: 1400px) {}
