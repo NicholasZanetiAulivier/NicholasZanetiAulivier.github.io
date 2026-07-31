@@ -78,7 +78,8 @@
     text-align: right;
 }
 
-#education>a>img {
+#education1>a>img,
+#education2>a>img {
     width: 20rem;
 }
 
@@ -155,8 +156,9 @@
         font-size: 2rem;
     }
 
-    #education>a>img {
-        width: 15rem;
+    #education1>a>img,
+    #education2>a>img {
+        width: 20rem;
     }
 
     #skillList>img {
