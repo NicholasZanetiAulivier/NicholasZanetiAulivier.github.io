@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html class="w-screen h-screen">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timer app</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.cdnfonts.com/css/consola-mono" rel="stylesheet">
+    <link href="index.css" rel="stylesheet">
+</head>
+
+<body class="w-screen h-screen flex justify-items-center">
+    <div class="m-auto flex justify-items-center align-items-center flex-col gap-4">
+        <div id="time" class="mx-auto text-5xl flex w-fit align-center consolas">
+        </div>
+        <div class="m-auto flex w-fit consolas justify-items-center align-items-center">
+            <button id="start"
+                class="p-3 py-2 disabled:bg-gray-400 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-bold text-3xl m-2 rounded-md">Start</button>
+            <button id="stop"
+                class="p-3 py-2 disabled:bg-gray-400 bg-red-500 hover:bg-red-600 active:bg-red-700 text-white font-bold text-3xl m-2 rounded-md">Stop</button>
+            <button id="reset"
+                class="p-3 py-2 disabled:bg-gray-400 bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white font-bold text-3xl m-2 rounded-md">Reset</button>
+        </div>
+        <div class="flex w-fit m-auto consolas text-2xl">
+            <button id="plushour"
+                class="p-3 py-2 bg-white hover:bg-cyan-200 active:bg-cyan-300 text-blue-500 border-blue-500 border-2 font-bold m-2 rounded-md">+1h</button>
+            <button id="plus15minute"
+                class="p-3 py-2 bg-white hover:bg-cyan-200 active:bg-cyan-300 text-blue-500 border-blue-500 border-2 font-bold m-2 rounded-md">+15m</button>
+            <button id="plusminute"
+                class="p-3 py-2 bg-white hover:bg-cyan-200 active:bg-cyan-300 text-blue-500 border-blue-500 border-2 font-bold m-2 rounded-md">+1m</button>
+            <button id="plus15second"
+                class="p-3 py-2 bg-white hover:bg-cyan-200 active:bg-cyan-300 text-blue-500 border-blue-500 border-2 font-bold m-2 rounded-md">+15s</button>
+            <button id="plussecond"
+                class="p-3 py-2 bg-white hover:bg-cyan-200 active:bg-cyan-300 text-blue-500 border-blue-500 border-2 font-bold m-2 rounded-md">+1s</button>
+        </div>
+        <button disabled id="hush"
+            class="p-3 py-2 m-auto disabled:bg-gray-400 bg-green-400 hover:bg-green-500 active:bg-green-600 text-white font-bold text-3xl m-2 rounded-md">Shut
+            up</button>
+        <div id="status" class="align-center m-auto text-gray-500 consolas">Status</div>
+        <audio controls loop class="hidden" id="alarm">
+            <source src="annoying.mp3" type="audio/mp3">
+        </audio>
+    </div>
+</body>
+<script src="index.js"></script>
+
+</html>
