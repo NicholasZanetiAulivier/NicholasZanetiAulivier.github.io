@@ -1,0 +1,144 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-night);
+  border-bottom: 1px solid var(--color-night-line);
+  color: var(--color-night-ink);
+}
+
+.navbar__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-max);
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.navbar__brand,
+.navbar__link,
+.navbar__toggle {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navbar__brand {
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.navbar__menu {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.375rem;
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.navbar__link:hover {
+  background: var(--color-night-raised);
+  color: var(--color-night-ink);
+}
+
+.navbar__brand:focus-visible,
+.navbar__link:focus-visible,
+.navbar__toggle:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+/* Hamburger: hidden on wide screens */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3125rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+  padding: 0 0.625rem;
+}
+
+.navbar__toggle-line {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-line:nth-child(1) {
+  transform: translateY(0.4375rem) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-line:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-line:nth-child(3) {
+  transform: translateY(-0.4375rem) rotate(-45deg);
+}
+
+/* Mobile: menu collapses into a dropdown panel under the bar */
+@media (max-width: 47.9375rem) {
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem var(--page-gutter) 1rem;
+    background: var(--color-night);
+    border-bottom: 1px solid var(--color-night-line);
+  }
+
+  .navbar__menu--open {
+    display: flex;
+  }
+
+  .navbar__link {
+    width: 100%;
+    padding: 0.875rem 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--color-night-line);
+    text-align: left;
+    font-size: 1.0625rem;
+  }
+
+  .navbar__link:hover {
+    background: none;
+  }
+
+  .navbar__item:last-child .navbar__link {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__link,
+  .navbar__toggle-line {
+    transition: none;
+  }
+}

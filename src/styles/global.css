@@ -1,0 +1,46 @@
+:root {
+  /* Palette */
+  --color-paper: #e8edef;
+  --color-paper-raised: #f5f7f8;
+  --color-ink: #16222c;
+  --color-navy: #2c4a7c;
+  --color-night: #16222c;
+  --color-night-deep: #0f1820;
+  --color-night-raised: #1e3040;
+  --color-night-ink: #e6eef2;
+  --color-night-muted: #9fb2bf;
+  --color-night-line: rgba(230, 238, 242, 0.14);
+  --color-mint: #7fd1b9;
+
+  /* Type */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --page-max: 64rem;
+  --page-gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --nav-height: 4rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}

@@ -1,0 +1,84 @@
+.option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option-card__thumbnail {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--card-edge);
+  border-radius: var(--radius-thumb);
+  background: var(--card-fill);
+  color: var(--card-ink);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.option-card:hover .option-card__thumbnail {
+  transform: translateY(-3px);
+  background: var(--card-fill-hover);
+}
+
+.option-card:active .option-card__thumbnail {
+  transform: translateY(0);
+}
+
+.option-card:focus-visible {
+  outline: none;
+}
+
+.option-card:focus-visible .option-card__thumbnail {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.option-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.option-card__glyph {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.option-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Blank placeholder: empty dashed square, muted label */
+.option-card--blank .option-card__thumbnail {
+  border-style: dashed;
+  background: transparent;
+}
+
+.option-card--blank .option-card__title {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-card__thumbnail {
+    transition: none;
+  }
+  .option-card:hover .option-card__thumbnail {
+    transform: none;
+  }
+}

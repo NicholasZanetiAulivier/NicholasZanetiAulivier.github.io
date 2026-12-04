@@ -1,0 +1,89 @@
+.hero {
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 3rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 10vw, 7rem) var(--page-gutter);
+}
+
+.hero__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  max-width: 52ch;
+  margin: 1.5rem 0 0;
+  color: var(--color-night-muted);
+  font-size: clamp(1rem, 2.4vw, 1.1875rem);
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Decorative grid echoing the option thumbnails below */
+.hero__tiles {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 18rem;
+  justify-self: end;
+}
+
+.hero__tile {
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--color-night-line);
+  border-radius: 0.5rem;
+}
+
+.hero__tile--solid {
+  border-color: var(--color-mint);
+  background: var(--color-mint);
+}
+
+/* Small phones: stack buttons full width */
+@media (max-width: 30rem) {
+  .hero__actions > .button {
+    width: 100%;
+  }
+}
+
+/* Tablets and up: show the tile grid under the text */
+@media (min-width: 40rem) {
+  .hero__tiles {
+    display: grid;
+    justify-self: start;
+  }
+}
+
+/* Desktop: text and tiles side by side */
+@media (min-width: 60rem) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .hero__tiles {
+    justify-self: end;
+    max-width: 20rem;
+  }
+}
